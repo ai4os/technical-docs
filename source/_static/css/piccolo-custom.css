@@ -1,0 +1,279 @@
+/* Define accent color for light and dark mode */
+:root {
+  --ai4eosc-light: #68c5ce;
+  --ai4eosc-dark: #008792;
+}
+
+html[data-mode="light"] {
+  --mainNavColor: var(--ai4eosc-dark);
+  --ai4Color: var(--ai4eosc-dark);
+  --ai4Color_inv: var(--ai4eosc-light);
+}
+
+html[data-mode^="dark"] {
+  --mainNavColor: var(--ai4eosc-dark);
+  --ai4Color: var(--ai4eosc-light);
+  --ai4Color_inv: var(--ai4eosc-dark);
+}
+
+a {
+  color: var(--ai4Color);
+}
+
+h1, h2, h3, h4, h5, h6 { /* headers */
+  color: var(--ai4Color);
+}
+
+/* Improve inline code display */
+code.literal {
+  color: rgba(57, 56, 56, 1) !important;
+  background-color: rgba(223, 218, 218, 1) !important;
+  border-radius: 3px;
+  border: 1px solid rgba(147, 147, 147, 1);
+  padding-left: 3px;
+  padding-right: 3px;
+  padding-top: 0.8px !important;
+  padding-bottom: 0.8px !important;
+}
+
+html[data-mode^="dark"] code.literal {
+  color: rgba(255, 255, 255, 1) !important;
+  background-color: rgba(57, 56, 56, 1) !important;
+  border: 1px solid rgb(187, 187, 187) !important;
+}
+
+/* Improve code blocks display */
+div.highlight {
+  background-color: rgba(223, 218, 218, 1);
+  border: 1px solid rgba(147, 147, 147, 1);
+}
+
+/* Round image corners */
+img {
+  border-radius: 10px;
+}
+
+/* Center images/figures (piccolo_theme + sphinxcontrib.images ignore :align:) */
+figure.align-center,
+.align-center {
+  text-align: center;
+}
+
+figure.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+img.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Smaller dropdown */
+details.sd-dropdown * {
+  font-size: 95% !important;
+}
+
+/* Prettier scroll bar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ababab;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  border: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Improve left sidebar */
+@media (min-width: 1500px) {
+  div.sphinxsidebar {
+    width: 300px;
+  }
+}
+
+div.sphinxsidebar p.caption {
+  font-weight: bold;
+  color: var(--ai4Color) ;
+}
+
+/* Highlight the active sidebar entry with a box */
+div.sphinxsidebarwrapper a.current.reference.internal {
+  display: block;
+  background-color: #d4e7e8;
+  border: 1.5px solid #014e55;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-top: -3px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: #014e55 !important;
+}
+
+html[data-mode^="dark"] div.sphinxsidebarwrapper a.current.reference.internal {
+  background-color: #044447;
+  border-color: #c1e2e6;
+  color: #c1e2e6 !important;
+}
+
+a.toggle_right_sidebar span {
+  color: var(--ai4Color) !important;
+}
+
+/* Improve right sidebar */
+@media (min-width: 1500px) {
+  div#right_sidebar {
+    width: 350px;
+  }
+}
+
+a.toggle_right_sidebar span {
+  color: var(--ai4Color);
+}
+
+/* Improve info admonitions (box, links) */
+div.info.admonition {
+  color: #014e55 !important;
+  background-color: #d4e7e8 !important;
+  border: 1px solid #014e55;
+}
+
+html[data-mode^="dark"] div.info.admonition {
+  color: #c1e2e6 !important;
+  background-color: #044447 !important;
+  border: 1px solid #c1e2e6;
+}
+
+div.info.admonition a {
+  color: inherit !important;
+  text-decoration: underline !important;
+  font-weight: bold;
+}
+
+/* Improve cards and dropdowns */
+div.sd-card,
+details.sd-dropdown {
+  border: 1px solid rgba(147, 147, 147, 1) !important;
+}
+
+/* Improve tables (captions, headers) */
+caption, figcaption * {
+  text-align: center;
+  padding-bottom: 10px;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 90%;
+}
+
+html[data-mode="light"] caption,
+html[data-mode="light"] figcaption {
+  color: #585858 !important;
+}
+
+html[data-mode^="dark"] caption,
+html[data-mode^="dark"] figcaption {
+  color: #b4b4b4 !important;
+}
+
+html[data-mode="light"] thead {
+  background-color: #dfdfdf !important;
+}
+html[data-mode^="dark"] thead {
+  background-color: #696969 !important;
+}
+
+/* Add customizations for FontsAwesome "youtube" icon */
+.youtube-icon {
+  color: #fe0135 !important;
+  animation: fa-bounce 1s infinite;
+  /* font-size: 2em !important; */ /* Does not work inside dropdows */
+}
+
+
+/* Nicer lists in admonitions */
+div.admonition ul {
+  margin-top: -0.5em !important;
+  margin-bottom: 0 !important;
+}
+div.admonition li {
+  margin-top: -0.4em !important;
+  margin-bottom: 0 !important;
+}
+
+
+/* Floating button for "Ask AI" */
+.floating-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background-color: #458cba;
+    color: white !important;
+    padding: 0;
+    border-radius: 50%;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 12px rgba(69, 140, 186, 0.5);
+    z-index: 1000;
+    transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+}
+
+.floating-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(69, 140, 186, 0.65);
+    animation: pulse-glow 2.5s infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(69, 140, 186, 0.65), 0 0 8px rgba(69, 140, 186, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(69, 140, 186, 0), 0 0 14px rgba(69, 140, 186, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(69, 140, 186, 0), 0 0 8px rgba(69, 140, 186, 0);
+    }
+}
+
+.floating-btn:hover {
+    filter: brightness(1.15);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3), 0 0 18px rgba(69, 140, 186, 0.8);
+}
+
+.floating-btn-icon {
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 0 !important;
+    background: transparent !important; /* Removes default image background */
+    border: none !important; /* Removes theme borders */
+    box-shadow: none !important; /* Removes box shadows */
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    flex-shrink: 0;
+    object-fit: contain;
+}
